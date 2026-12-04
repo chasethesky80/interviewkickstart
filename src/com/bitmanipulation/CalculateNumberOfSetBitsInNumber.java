@@ -19,7 +19,7 @@ public class CalculateNumberOfSetBitsInNumber {
     // and so is constant time. TC = O(1) since checkIfBitIsSetInPosition function takes O(1) time and we only loop till
     // 31 bits which is constant and is not dependent on N, SC = O(1)
     private static int calculateNoOfSetBits(int n) {
-        int setBitCount = 0;
+      int setBitCount = 0;
       for (int i=0; i < 31; i++) {
           if (BitManipulationHelper.checkIfBitIsSetInPosition(n, i)) {
               setBitCount++;

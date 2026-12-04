@@ -68,6 +68,8 @@ public class PracticeSection {
         ));
        System.out.println("LARGEST AND SECOND LARGEST VALUES ");
        findLargestAndSecondLargest(new int[]{ 8, 8, 7, 6, 5 });
+       System.out.println("MOVE ZEROS TO END "+ Arrays.toString(process(new int[]{ 3, 4, 0, 1, 0, 5 })));
+       System.out.println("SUB ARRAYS WITH SUM K "+ subarraysWithSumK(new int[]{ 15, 2, 4, 8, 9, 5, 10, 23 }, 23));
     }
 
 
@@ -532,5 +534,45 @@ public class PracticeSection {
            }
        }
        System.out.println("LARGEST AND SECOND LARGEST IS "+ secondLargest +" "+largest);
+    }
+
+    private static int[] process(int[] nums){
+        int j = -1;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] == 0) {
+                j = i;
+                break;
+            }
+        }
+
+        if (j == -1) {
+            return nums;
+        }
+
+        for (int k = j+1; k < nums.length; k++) {
+            if (nums[k] != 0) {
+                int temp = nums[j];
+                nums[j] = nums[k];
+                nums[k] = temp;
+                j++;
+            }
+        }
+       return nums;
+    }
+
+    private static int subarraysWithSumK(int[] arr, int k) {
+       int st = 0, end = 0, sum = 0, count = 0;
+       while (end < arr.length) {
+           sum += arr[end];
+           while (sum > k && st < end) {
+               sum = sum - arr[st];
+               st++;
+           }
+           if (sum == k) {
+               count++;
+           }
+           end++;
+       }
+       return count;
     }
 }

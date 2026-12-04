@@ -16,10 +16,17 @@ public class FindMissingNumber {
     }
 
     private static Integer findMissingNumber(final List<Integer> input) {
-        int N = input.size();
-        for (int i = 0; i < input.size(); i++) {
-            N = N ^ i ^ input.get(i);
+        /**
+         * XOR all numbers in range [0,N] and XOR that result with the numbers in the array that will give
+         * the missing number
+         */
+        int result = 0;
+        for (int i = 0; i <= input.size(); i++) {
+            result = result ^ i;
         }
-        return N;
+        for (Integer num : input) {
+            result = result ^ num;
+        }
+        return result;
     }
 }
