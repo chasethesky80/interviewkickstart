@@ -49,7 +49,7 @@ public class PracticeSection {
         System.out.println("MAX OF STOCKS "+findMaxOfProfit(new int[]{ 7, 1, 5, 3, 6, 4, 0, 2, 6, 10, 9 }));
         System.out.println("ROTATED ARRAY "+ Arrays.toString(rotateArray(new int[]{1, 2, 3, 4, 5, 6, 7, 8}, 1)));
         System.out.println("ROTATED ARRAY "+ Arrays.toString(rotateArray(new int[]{1, 2, 3, 4, 5, 6, 7, 8}, 2)));
-        System.out.println("ARRAY INTERSECTION "+ Arrays.toString(intersection(new int[]{ 4, 9, 5 }, new int[]{ 9, 4, 9, 8, 4 })));
+        System.out.println("ARRAY INTERSECTION "+ Arrays.toString(intersection(new int[]{ 4, 4, 9, 5 }, new int[]{ 9, 4, 9, 8, 4 })));
         System.out.println("PRINT START AND END OF SUBARRAY OF LENGTH K ");
         printStartAndEndIndices(new int[]{ 3, 4, 2, -1, 6, 7, 8, 9, 3, 2, -1, 4 }, 3);
         System.out.println();
@@ -341,7 +341,7 @@ public class PracticeSection {
     private static int[] intersection(final int[] arr1, final int[] arr2) {
         Arrays.sort(arr1);
         Arrays.sort(arr2);
-        Set<Integer> intersection = new HashSet<>();
+        final List<Integer> intersection = new ArrayList<>();;
         int i = 0, j = 0;
         while (i < arr1.length && j < arr2.length) {
             if (arr1[i] == arr2[j]) {
