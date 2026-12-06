@@ -20,7 +20,7 @@
 
 II) Left shift operator:
 
-1) If the number a is left shifted N times then the result = a * 2^N (till no overflow happens in the sense that the number after the overflow does
+1) If the number a is left shifted N times then the result = a * 2^N  = a << N (till no overflow happens in the sense that the number after the overflow does
 not fall outside the range of the data type),
 2) For the same reason:- 2^N = 1 * (2^N) = 1 << N, in other words:- 2^N = 1 << N -> TC = O(1) and SC = O(1)
 A) For byte: the result after left shift operation should lie in range of -2^7 to 2^7 - 1
