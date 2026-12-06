@@ -68,7 +68,7 @@ public class PracticeSection {
         ));
        System.out.println("LARGEST AND SECOND LARGEST VALUES ");
        findLargestAndSecondLargest(new int[]{ 8, 8, 7, 6, 5 });
-       System.out.println("MOVE ZEROS TO END "+ Arrays.toString(process(new int[]{ 3, 4, 0, 1, 0, 5 })));
+       System.out.println("MOVE ZEROS TO END "+ Arrays.toString(moveZerosToEnd(new int[]{ 3, 4, 0, 1, 0, 5 })));
        System.out.println("SUB ARRAYS WITH SUM K "+ subarraysWithSumK(new int[]{ 15, 2, 4, 8, 9, 5, 10, 23 }, 23));
     }
 
@@ -536,7 +536,7 @@ public class PracticeSection {
        System.out.println("LARGEST AND SECOND LARGEST IS "+ secondLargest +" "+largest);
     }
 
-    private static int[] process(int[] nums){
+    private static int[] moveZerosToEnd(int[] nums){
         int j = -1;
         for (int i = 0; i < nums.length; i++) {
             if (nums[i] == 0) {
