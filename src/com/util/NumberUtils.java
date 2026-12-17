@@ -9,11 +9,15 @@ public class NumberUtils {
         System.out.println("CHECK FOR PERFECT SQUARE "+checkPerfectSquare(25));
     }
     public static boolean checkPerfectSquare(int N) {
-        for (int i = 1; i <= N; i++) {
-            if (i * i == N) {
+        int left = 1, right = N;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (mid * mid == N) {
                 return true;
-            } else if (i * i > N) {
-                return false;
+            } else if (mid * mid < N) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
             }
         }
         return false;
