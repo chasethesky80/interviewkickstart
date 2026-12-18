@@ -1,5 +1,8 @@
 package com.util;
 
+
+import com.introtoproblemsolving.Pair;
+
 public class NumberUtils {
 
     public static void main(String[] args) {
@@ -26,5 +29,45 @@ public class NumberUtils {
     // TODO: NEED TO IMPLEMENT THIS LOGIC FROM THE FIRST INTRO TO PROBLEM SOLVING CLASS VIDEO
     public static int numberOfFactors(int a) {
         return 0;
+    }
+
+    public static int getBestPossibleCandidateForMajorityElement(int[] input) {
+        int bestPossibleCandidateForMajorityElement = -1;
+        int count = 0;
+        // FOR LOOP TO FIND BEST POSSIBLE CANDIDATE FOR MAJORITY ELEMENT
+        for (int i = 0; i < input.length; i++) {
+            if (count == 0) {
+                bestPossibleCandidateForMajorityElement = input[i];
+                count = 1;
+            } else if (input[i] == bestPossibleCandidateForMajorityElement) {
+                count++;
+            } else {
+                count--;
+            }
+        }
+        return bestPossibleCandidateForMajorityElement;
+    }
+
+    public static Pair<Integer, Integer> getBestPossibleCandidatesForMajorityElement(int[] input) {
+        int bestPossibleCandidateOneForMajorityElement = -1, bestPossibleCandidateTwoForMajorityElement = -1;
+        int bestPossibleCandidateOneCountForMajorityElement = 0; int bestPossibleCandidateTwoCountForMajorityElement = 0;
+        // FOR LOOP TO FIND BEST POSSIBLE CANDIDATE FOR MAJORITY ELEMENT
+        for (int i = 0; i < input.length; i++) {
+            if (bestPossibleCandidateOneCountForMajorityElement == 0) {
+                bestPossibleCandidateOneForMajorityElement = input[i];
+                bestPossibleCandidateOneCountForMajorityElement = 1;
+            } else if (bestPossibleCandidateTwoCountForMajorityElement == 0) {
+                bestPossibleCandidateTwoForMajorityElement = input[i];
+                bestPossibleCandidateTwoCountForMajorityElement = 1;
+            } else if (input[i] == bestPossibleCandidateOneForMajorityElement) {
+                bestPossibleCandidateOneCountForMajorityElement++;
+            } else if (input[i] == bestPossibleCandidateTwoForMajorityElement) {
+                bestPossibleCandidateTwoCountForMajorityElement++;
+            } else {
+                bestPossibleCandidateOneCountForMajorityElement--;
+                bestPossibleCandidateTwoCountForMajorityElement--;
+            }
+        }
+        return new Pair<>(bestPossibleCandidateOneForMajorityElement, bestPossibleCandidateTwoForMajorityElement);
     }
 }

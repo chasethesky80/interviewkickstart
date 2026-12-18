@@ -39,8 +39,8 @@ public class GivenAnArrayFindPairWithHighestProduct {
       * @return
       */
      private static Pair findPairWithHighestProductOptimized(final List<Integer> input) {
-          final Pair maxAndSecondMax = ArrayUtils.findTheMaxAndSecondMaxOfAnArray(input);
-          final Pair minAndSecondMin = ArrayUtils.findTheMinAndSecondMinOfAnArray(input);
+          final Pair<Integer, Integer> maxAndSecondMax = ArrayUtils.findTheMaxAndSecondMaxOfAnArray(input);
+          final Pair<Integer, Integer> minAndSecondMin = ArrayUtils.findTheMinAndSecondMinOfAnArray(input);
           if (Math.multiplyExact(maxAndSecondMax.getLeft(), maxAndSecondMax.getRight()) > Math.multiplyExact(
                   minAndSecondMin.getLeft(), minAndSecondMin.getRight())) {
                return maxAndSecondMax;

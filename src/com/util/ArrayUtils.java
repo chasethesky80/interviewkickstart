@@ -169,7 +169,7 @@ public class ArrayUtils {
         return result;
     }
 
-    public static Pair findTheMaxAndSecondMaxOfAnArray(final List<Integer> input) {
+    public static Pair<Integer, Integer> findTheMaxAndSecondMaxOfAnArray(final List<Integer> input) {
         int max = Integer.MIN_VALUE, secondMax = Integer.MIN_VALUE;
         for (int i = 0; i < input.size(); i++) {
             Integer current = input.get(i);
@@ -180,10 +180,10 @@ public class ArrayUtils {
                 secondMax = current;
             }
         }
-        return new Pair(secondMax, max);
+        return new Pair<>(secondMax, max);
     }
 
-    public static Pair findTheMinAndSecondMinOfAnArray(final List<Integer> input) {
+    public static Pair<Integer, Integer> findTheMinAndSecondMinOfAnArray(final List<Integer> input) {
         int min = Integer.MAX_VALUE, secondMin = Integer.MAX_VALUE;
         for (int i = 0; i < input.size(); i++) {
             Integer current = input.get(i);
@@ -194,6 +194,6 @@ public class ArrayUtils {
                 secondMin = current;
             }
         }
-        return new Pair(secondMin, min);
+        return new Pair<>(secondMin, min);
     }
 }

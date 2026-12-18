@@ -1,28 +1,28 @@
 package com.introtoproblemsolving;
 
-public class Pair {
+public class Pair<K, V> {
 
-    private Integer left;
-    private Integer right;
+    private K left;
+    private V right;
 
-    public Pair(Integer left, Integer right) {
+    public Pair(K left, V right) {
         this.left = left;
         this.right = right;
     }
 
-    public Integer getLeft() {
+    public K getLeft() {
         return left;
     }
 
-    public void setLeft(Integer left) {
+    public void setLeft(K left) {
         this.left = left;
     }
 
-    public Integer getRight() {
+    public V getRight() {
         return right;
     }
 
-    public void setRight(Integer right) {
+    public void setRight(V right) {
         this.right = right;
     }
 
