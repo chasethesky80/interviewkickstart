@@ -70,6 +70,7 @@ public class PracticeSection {
        findLargestAndSecondLargest(new int[]{ 8, 8, 7, 6, 5 });
        System.out.println("MOVE ZEROS TO END "+ Arrays.toString(moveZerosToEnd(new int[]{ 3, 4, 0, 1, 0, 5 })));
        System.out.println("SUB ARRAYS WITH SUM K "+ subarraysWithSumK(new int[]{ 15, 2, 4, 8, 9, 5, 10, 23 }, 23));
+       System.out.println("SORTED "+ Arrays.toString(sorted(new int[]{0, 1, 1, 0, 2, 0, 1, 1, 0, 0, 2})));
     }
 
 
@@ -574,5 +575,29 @@ public class PracticeSection {
            end++;
        }
        return count;
+    }
+
+    /**
+     * SORT AN INITIAL ARRAY OF 0s, 1s and 2s by grouping them together without using
+     * any sort library
+     * @param input
+     * @return
+     */
+    private static int[] sorted(int[] input) {
+       final int[] countArray = new int[3];
+       final int[] sortedArray = new int[input.length];
+       for (int i = 0; i < input.length; i++) {
+           countArray[input[i]]++;
+       }
+       int k = 0;
+       for (int i = 0; i < countArray.length; i++) {
+           int c= 0;
+           while (c < countArray[i]) {
+               sortedArray[k]=i;
+               c++;
+               k++;
+           }
+       }
+       return sortedArray;
     }
 }
