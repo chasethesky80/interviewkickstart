@@ -2,6 +2,9 @@ package com.strings;
 
 import com.util.StringUtils;
 
+import java.util.ArrayList;
+import java.util.List;
+
 //GIVEN A CHARACTER ARRAY STORING A SENTENCE REVERSE IT WORD BY WORD
 // CONSTRAINTS:
 // 1) NO EXTRA SPACE CAN BE USED
@@ -12,8 +15,10 @@ import com.util.StringUtils;
 public class ReverseSentenceWordByWord {
 
     public static void main(String[] args) {
-        System.out.println("REVERSE SENTENCE WORD BY WORD " + reverseSentenceWordByWord("here is a boy"));
+        System.out.println("REVERSE SENTENCE WORD BY WORD " + reverseSentenceWordByWord("  here is  a boy"));
+        System.out.println("REVERSE SENTENCE WORD BY WORD " + reverseSentenceWordByWordUsingExtraSpace("  here is a  boy"));
         System.out.println("REVERSE SENTENCE WORD BY WORD " + reverseSentenceWordByWord("MAILMEN BRING LETTERS"));
+        System.out.println("REVERSE SENTENCE WORD BY WORD " + reverseSentenceWordByWordUsingExtraSpace(" MAILMEN BRING  LETTERS  "));
     }
 
     // 2 STEP APPROACH:
@@ -34,5 +39,25 @@ public class ReverseSentenceWordByWord {
             right = left;
         }
         return input;
+    }
+
+    private static String reverseSentenceWordByWordUsingExtraSpace(String s) {
+        int left = 0, right = 0;
+        final List<String> temp = new ArrayList<>();
+        while (right < s.length()) {
+            while (left < s.length() && s.charAt(left) == ' ') {
+                left++;
+            }
+            if (left >= s.length()) {
+                break;
+            }
+            right = left;
+            while (right < s.length() && s.charAt(right) != ' ') {
+                right++;
+            }
+            temp.add(s.substring(left, right));
+            left = right;
+        }
+        return String.join(" ", temp);
     }
 }
