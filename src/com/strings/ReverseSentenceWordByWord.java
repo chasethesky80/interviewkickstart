@@ -21,7 +21,7 @@ public class ReverseSentenceWordByWord {
     //2-B) REVERSE EACH WORD OF SENTENCE THAT ARE SEPARATED BY SPACE
     private static String reverseSentenceWordByWord(String input) {
         input = StringUtils.reversePartOfString(input, 0, input.length() - 1);
-        int left = 0, right = 1;
+        int left = 0, right = 0;
         while (right < input.length()) {
             while (input.charAt(right) != ' ') {
                 right++;
@@ -31,7 +31,7 @@ public class ReverseSentenceWordByWord {
             }
             input = StringUtils.reversePartOfString(input, left, right - 1);
             left = right + 1;
-            right = left + 1;
+            right = left;
         }
         return input;
     }
